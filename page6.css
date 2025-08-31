@@ -1,0 +1,263 @@
+:root {
+  --clr:#262227;
+}
+
+
+body {
+  background: var(--clr);
+  color: aqua;
+}
+
+/*nav starts here*/
+.navigation {
+  position: relative;
+  display: inline-block;
+  justify-content:center;
+  align-items: center;
+  width: 1070px;
+  height:80px;
+  background: #ffffff44;
+  border-radius: 10px;
+  margin-bottom: 20px;
+  text-align: center;
+  margin-top: 70px;
+
+  
+}
+.navigation ul {
+  display: flex;
+  width:100px;
+}
+.navigation ul li {
+  list-style:none;
+  position: relative;
+  width:200px;
+  height: 200px;
+  z-index: 1;
+  text-align: center;
+}
+
+.navigation ul li a {
+  position: relative;
+  display:flex;
+  justify-content:center;
+  align-items: center;
+  flex-direction:column;
+  width: 142px;
+  text-align: center;
+  font-weight: 500;
+
+}
+.navigation ul li a .icon {
+  position: relative; 
+  display: block;
+  line-height: 55px;
+  font-size: 2.5em;
+  text-align: center;
+  transition:0.5s;
+  color:var(--clr);
+  width:100px;
+  margin-top:10px;
+}
+.navigation ul li.active a .icon {
+  transform:translateY(-60px);
+}
+.navigation ul li a .text {
+  color:rgb(0, 225, 255);
+  position: absolute;
+  font-weight: 400;
+  font-size: 0.95em;
+  letter-spacing: 0.06em;
+  transition:0.5s;
+  opacity:0;
+  transform: translateY(20px);
+
+}
+.navigation ul li.active a .text {
+  opacity:1;
+  transform: translateY(10px);
+
+}
+.indicator {
+  position: absolute;
+  align-items: center;
+  text-align: center;
+  top:-65%;
+  width:70px;
+  margin-left: 28px;
+  height:70px;
+  background: rgb(0, 213, 255);
+  border-radius: 50%;
+  border:6px solid var(--clr);
+  transition:0.5s;
+}
+.indicator::before {
+ content:'';
+ position: absolute;
+ top:59%;
+ left:-18.6px;
+ width:20px;
+ height:50px;
+ background: transparent;
+ border-top-right-radius:30px;
+ box-shadow: 0px -15px 0 0 var(--clr);
+
+}
+.indicator::after {
+  content:'';
+  position: absolute;
+  top:59%;
+  right:-19px;
+  width:20px;
+  height:50px;
+  background: transparent;
+  border-top-left-radius:25px;
+  box-shadow: 0px -15px 0 0 var(--clr);
+ 
+ }
+
+ .navigation ul li:nth-child(1).active ~ .indicator
+ {
+  transform: translateX(calc(142px * 0));
+ }
+
+ .navigation ul li:nth-child(2).active ~ .indicator
+ {
+  transform: translateX(calc(142px * 1));
+ }
+
+ .navigation ul li:nth-child(3).active ~ .indicator
+ {
+  transform: translateX(calc(142px * 2));
+ }
+
+ .navigation ul li:nth-child(4).active ~ .indicator
+ {
+  transform: translateX(calc(142px * 3));
+ }
+
+ .navigation ul li:nth-child(5).active ~ .indicator
+ {
+  transform: translateX(calc(142px * 4));
+ }
+
+ .navigation ul li:nth-child(6).active ~ .indicator
+ {
+  transform: translateX(calc(142px * 5));
+ }
+ .navigation ul li:nth-child(7).active ~ .indicator
+ {
+  transform: translateX(calc(142px * 6));
+ }
+/*nav end here*/
+
+
+
+
+
+
+
+
+
+
+
+#title{
+  text-align: center;   
+ background-image: linear-gradient(
+     -225deg ,
+ #231557 0%,
+ #44107a 30%,
+ #ff1361 65%,
+ #fff800 100%
+ );
+ background-size: 200% auto;
+ background-clip: text;
+ -webkit-background-clip: text;
+ -webkit-text-fill-color: transparent;
+ animation: textclip 2s linear infinite;
+ font-size: 140px;
+ 
+ }
+ 
+ @keyframes textclip {
+ to {
+    background-position: 200% center;
+ }    
+ }
+ 
+
+ #myChart{
+     
+     margin-left: auto;
+ }
+ section{
+     position: relative;
+     width: 100%;
+     padding: 50px;
+ }
+ .circle{
+     position: relative;
+     overflow: hidden;
+ }
+ .circle.circle1{
+     width: 500px;
+     height: 500px;
+     float: left;
+     border-radius: 50%;
+     margin: 20px;
+     shape-outside: circle();
+ }
+ .circle.circle2{
+     width: 300px;
+     height: 300px;
+     float: right;
+     border-radius: 50%;
+ margin: 20px;
+ shape-outside: circle();
+ }
+ .circle img { 
+ position: absolute;
+ top: 0;
+ left: 0;
+ width: 100%;
+ height: 100%;
+ }
+ section h1 {
+ text-align: center;
+ color: #231557;
+ font-size: 3em;
+ margin-bottom: 10px;
+ }
+ #p1{
+    
+     float: left;
+     font-size: 2em;
+     color:aqua;
+     font-weight: bolder;
+ }
+ #p2{
+     font-size: 2em;
+     font-style: italic;
+ }
+ #details{
+     display: none;
+     font-size: 2em;
+     font-style: italic;
+ }
+ i{
+     margin: 2px;
+ }
+ footer{    
+ margin-top: 150px;    
+ width:100%;    
+ background-color: #333;
+ padding:2em;
+ opacity: 95%;
+ }
+ .aboutus{  
+  font-style: italic;
+ }
+ button {
+ background-color: black;
+ color:#333;
+ }

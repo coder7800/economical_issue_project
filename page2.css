@@ -1,0 +1,33 @@
+.pZ {
+  background-color: gray;
+  width:350px;
+  margin: 0;
+  padding: 5em;
+  font-size: large;
+  box-sizing: border-box;
+  box-shadow: 4px 4px 6px aqua;
+}
+.containerZ {
+  margin: 50px;
+  padding: 0;
+  box-sizing: border-box;
+  display:grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap:3px;
+}
+#h2s {
+  color: brown;
+  
+}
+.span {
+  color: brown;
+}
+.span2 {
+  color: brown;
+}
+.writings {
+  margin-top:80px;
+  font-style: oblique;
+  font-family: 'Franklin Gothic Medium', 'Arial Narrow', Arial, sans-serif;
+  font-weight: bold;
+}

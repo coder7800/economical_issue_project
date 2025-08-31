@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>ECONOMICAL ISSUE IN LEBANON</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="page2.css">
+  </head>
+
+
+  <body>
+    <div class="navbar">
+    <nav>
+      <div class="navigation">
+      <ul>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page1.html'}, 1000);"><span class="icon"><ion-icon name="home-outline"></ion-icon></span><span class="text">introduction</span></a></li>
+      <li class="list active"><a href="javascript: setTimeout(()=> {window.location = 'page2.html'}, 1000);"><span class="icon"><ion-icon name="cash-outline"></ion-icon></span><span class="text">impermanence</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page3.html'}, 1000);"><span class="icon"><ion-icon name="people-outline"></ion-icon></span><span class="text">transformation</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'seven.html'}, 1000);"><span class="icon"><ion-icon name="receipt-outline"></ion-icon></span><span class="text">reasons</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page5.html'}, 1000);"><span class="icon"><ion-icon name="skull-outline"></ion-icon></span><span class="text">result</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page6.html'}, 1000);"><span class="icon"><ion-icon name="bar-chart-outline"></ion-icon></span><span class="text">chart</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page7.html'}, 1000);"><span class="icon"><ion-icon name="call-outline"></ion-icon></span><span class="text">contact us</span></a></li>
+      <div class="indicator"></div>
+    </ul>
+    </div>
+    
+
+    
+   <script>
+    const list = document.querySelectorAll('.list');
+    function activeLink(){
+     list.forEach((item) => 
+     item.classList.remove('active'));
+     this.classList.add('active');
+    }
+    list.forEach((item) => 
+    item.addEventListener('click',activeLink));
+  </script>
+ 
+   
+   <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+   <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+  </nav>
+
+
+  <div class="top-container">
+    <h1 class="spacingh1">high increase of dollar</h1>
+
+  <img  src="3d-illustration-of-white-background-with-raising-dollar-charts-at-left-side-stock-illustration_csp8240876.webp">
+  
+  <div class="rangeshape">
+   
+    <h1 id="dollarDiv">DOLLAR</h1>
+    
+    <progress id="prg" min="0" max="100" value="25"></progress>
+    <p></p>
+    <script>
+      const interval=setInterval(function(){
+        var elem=document.querySelector("#prg");
+        const pro=elem.value+10;
+
+        if (pro>=50 && pro<70){
+          const p=document.querySelector("p");
+          p.innerHTML="Please wait returning the LBP vs Dollar Rate in a Second!"
+        }
+        if(pro>=110){
+         const p=document.querySelector("p");
+         p.innerHTML="sharp increase of dollar";
+         clearInterval(interval);
+        }
+        else{
+          elem.value=pro;
+        }
+      },1500);
+    
+    
+    
+    </script>
+ 
+  </div>
+  
+  <DIV CLASS="writings">
+    <h1>THE SILENT LAND CONTAINS VOLCANOES BOILING WITH LAVA </h1>
+    <h2 id="h2s">SO ARE PEOPLE</h2>
+  </DIV>
+  <div class="containerZ">
+    <p class="pZ"><span class="span">LEBANON</span> is experiencing a massive economic crisis ,the lira has depreciated to a great extent,all this leads to a frightening results for the people</p>
+    <p class="pZ">THE BATTLE is between two currencies <br><span class="span"> LIRA</span> and <span class="span">DOLLAR</span><br>,the dollar is increasing sharply ,in past 1 dollar equals to 1.5 lira but virtually in these 4 years dollar reaches 120 </p>
+    <p class="pZ"><span class="span">LIRA</span> <span class="span2">VS</span><span class="span"> DOLLAR</span><br>living has become very difficult in this atmosphere,to the extent that generations are no longer educated due to the difficulty of transportation and lack of access to sufficient funds ;also the<span class="span"> unreasonable prices breaks the equipped people</span></p>
+    <p class="pZ"> unfortunately,the<span class="span"> result is uneducated generation</span> ,and<span class="span"> families deprived of a loaf of bread</span> ,from meat and chicken ,even vegetables,fruits</p>
+    <p class="pZ">THE QUESTION IS;<BR><span class="span">HOW POOR PEOPLE LIVE????</span><BR><span class="span">TO WHERE ARE WE GOING???</span><BR><span class="span">WHO CAN HELP??? </span></p>
+    <p class="pZ">ALL this is a part ,while second part is when we <span class="span">loose our people by immigration</span> ,<span class="span">poor people can't place their children in private schools and universities</span> ;<br>SO THEY RESORT TO PUBLIC SCHOOLS ,but the situation in state schools is broken and there is no educaton in it !!!</p>
+  </div>
+  <h1 class="span">THE MOST DANGEROUS BATTLE IT IS BETWEEN BODIES AND A LIVING</h1>
+
+  <div class="search">
+      <input type="search" onchange="Search(event)" />
+  </div>
+
+  <div class="container">
+
+  </div>
+  <script src="javascript2.js"></script>
+
+
+  </body>
+</html>

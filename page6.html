@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title> 
+    <link  rel="stylesheet" href="page6.css">
+    <script src="https://kit.fontawesome.com/78b795b9b2.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
+    <script>
+      function f1(){
+      var l= document.lastModified;
+      document.getElementById("last").innerHTML = l ;
+      }
+      $(document).ready(function(){
+      $('#more').click(function(){
+      $('#details').fadeToggle()
+      });
+    });
+      </script>
+  </head>
+<body>
+  <div>
+    <nav>
+      <div class="navigation">
+      <ul>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page1.html'}, 1000);"><span class="icon"><ion-icon name="home-outline"></ion-icon></span><span class="text">introduction</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page2.html'}, 1000);"><span class="icon"><ion-icon name="cash-outline"></ion-icon></span><span class="text">impermanence</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page3.html'}, 1000);"><span class="icon"><ion-icon name="people-outline"></ion-icon></span><span class="text">transformation</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'seven.html'}, 1000);"><span class="icon"><ion-icon name="receipt-outline"></ion-icon></span><span class="text">reasons</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page5.html'}, 1000);"><span class="icon"><ion-icon name="skull-outline"></ion-icon></span><span class="text">result</span></a></li>
+      <li class="list active"><a href="javascript: setTimeout(()=> {window.location = 'page6.html'}, 1000);"><span class="icon"><ion-icon name="bar-chart-outline"></ion-icon></span><span class="text">chart</span></a></li>
+      <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page7.html'}, 1000);"><span class="icon"><ion-icon name="call-outline"></ion-icon></span><span class="text">contact us</span></a></li>
+      <div class="indicator"></div>
+      </ul>
+      </div>
+    
+
+        
+      <script>
+        const list = document.querySelectorAll('.list');
+        function activeLink(){
+        list.forEach((item) => 
+        item.classList.remove('active'));
+        this.classList.add('active');
+        }
+        list.forEach((item) => 
+        item.addEventListener('click',activeLink));
+      </script>
+    
+      
+      <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+      <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+      </nav>
+  </div>
+
+
+
+
+
+    <h1 id="title">CHART</h1>
+    <p id="p1">
+      Since the fall of 2019, the depreciation of the Lebanese<br> 
+      pound has continued, and with it the standard of living of<br> 
+      the Lebanese. How did the economic crisis play a role in<br>
+      this deterioration, and what are its consequences, with <br>
+      the continuation of popular protests that may destroy <br> 
+      the remaining foundations of the state.
+    </p>
+    <canvas id="myChart" height="400px" width="550px"></canvas>
+    
+    <section>
+    <div class="circle circle1">
+      <img src="left.jpeg">
+    </div>
+    <div class="circle circle2">
+      <img src="right.jpg" >
+    </div>
+    <div id="more"><h1>The Collapse of the Lira</h1>
+    <p id="p2">Since its independence from the French Mandate, Lebanon has gone through several civil and sectarian wars that contributed to the further deterioration of its currency. However, in contrast to these tremors, it was witnessing periods of economic "glory" and prosperity. The Lebanese economy went through golden years, especially in the sixties and seventies of the last century, and until the early eighties, during which it became a resort for the Middle East and its most prominent financial and commercial market.
+      <a href="#more" id="more">readmore</a>
+    
+    </p><div id="details"><p>The Lebanese currency was considered one of the 10 strongest currencies in the world between 1960 and 1970, so that the price of one dollar did not exceed 3 Lebanese pounds, before it began to gradually collapse in the eighties, to reach about 3,000 pounds per dollar in 1991, and then return and retreat to 1,500 pounds immediately after the end of the civil war. Lebanon entered the stage of the Taif Agreement, and Prime Minister Rafik Hariri took over the government
+      The lira was fixed at this number until October 2019, when it witnessed a dramatic collapse, reaching about 15,000 pounds per dollar in the first third of 2021.</p></div></div>
+    </section>
+ <script>
+  const ctx = document.getElementById('myChart');
+new Chart(ctx, {
+  type: 'bar',
+  data: {
+    labels: ['2018', '2019', '2020', '2021', '2022', '2023'],
+    datasets: [{
+      label: 'Dollar Exchange Rate in Lebanon',
+      data: [1515,10000,20000, 31000, 40000, 70000],
+      borderColor:'black',
+      backgroundColor:'orange',
+      borderWidth: 4
+    }]
+  },
+  options: {
+    scales: {
+      x: {
+        ticks: {
+        color:'aqua'
+        }
+      },
+      y: {
+        ticks: {
+        color:'aqua'
+        },
+        beginAtZero: true
+      }
+    }
+  }
+});
+
+</script> 
+<footer>
+    <div class="aboutus">
+      <h2>About Us<hr color="red"></h2>
+      <p>we are a group of six people who collaborated on this project and we have collected our
+      <br>information from various sites, the most famous of them is wikipedia .</p> 
+      <i class="fa-brands fa-square-facebook"></i>
+      <i class="fa-brands fa-square-twitter"></i>
+      <i class="fa-brands fa-square-instagram"></i>
+      <i class="fa-brands fa-square-whatsapp"></i>
+    </div>
+   <br>
+  <button onclick="f1()">last updated</button>
+  <p id="last"></p>
+</footer>
+</body>
+</html>   

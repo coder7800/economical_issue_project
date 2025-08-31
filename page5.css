@@ -1,0 +1,639 @@
+*{
+   padding: 0;
+   margin: 0; 
+   box-sizing: border-box;
+}
+:root {
+    --clr:#262227;
+ }
+  
+
+body {
+    background: var(--clr);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: sans-serif;
+ 
+    justify-content: center;
+    display: flex;
+    align-items: center;
+ 
+ 
+ }
+
+
+/*nav strat here*/
+.navigation {
+    position: relative;
+    display: inline-block;
+    justify-content:center;
+    align-items: center;
+    width: 1800px;
+    height:120px;
+    background: #ffffff44;
+    border-radius: 15px;
+    margin-bottom: 20px;
+    text-align: center;
+    margin-top: 90px;
+  
+    
+  }
+  .navigation ul {
+    display: flex;
+    width:700px;
+  }
+  .navigation ul li {
+    list-style:none;
+    position: relative;
+    width:300px;
+    height: 300px;
+    z-index: 1;
+    text-align: center;
+  }
+  
+  .navigation ul li a {
+    position: relative;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    flex-direction:column;
+    width: 250px;
+    text-align: center;
+    font-weight: 500;
+  
+  }
+  .navigation ul li a .icon {
+    position: relative; 
+    display: block;
+    line-height: 100px;
+    font-size: 4em;
+    text-align: center;
+    transition:0.5s;
+    color:var(--clr);
+    width:200px;
+    margin-top:10px;
+  }
+  .navigation ul li.active a .icon {
+    transform:translateY(-55px);
+  }
+  .navigation ul li a .text {
+    color:rgb(0, 225, 255);
+    position: absolute;
+    font-weight: 800;
+    font-size: 0.9em;
+    letter-spacing: 0.05em;
+    transition:0.5s;
+    opacity:0;
+    transform: translateY(20px);
+  
+  }
+  .navigation ul li.active a .text {
+    opacity:1;
+    transform: translateY(10px);
+  
+  }
+  .indicator {
+    position: absolute;
+    align-items: center;
+    text-align: center;
+    top:-46%;
+    width:100px;
+    margin-left: 200px;
+    height:100px;
+    background: rgb(0, 213, 255);
+    border-radius: 50%;
+    border:6px solid var(--clr);
+    transition:0.5s;
+  }
+  .indicator::before {
+   content:'';
+   position: absolute;
+   top:50%;
+   left:-20.5px;
+   width:20px;
+   height:55px;
+   background: transparent;
+   border-top-right-radius:30px;
+   box-shadow: 0px -15px 0 0 var(--clr);
+  
+  }
+  .indicator::after {
+    content:'';
+    position: absolute;
+    top:50%;
+    right:-19px;
+    width:20px;
+    height:55px;
+    background: transparent;
+    border-top-left-radius:25px;
+    box-shadow: 0px -15px 0 0 var(--clr);
+   
+   }
+  
+   .navigation ul li:nth-child(1).active ~ .indicator
+   {
+    transform: translateX(calc(-120px * 1));
+   }
+  
+   .navigation ul li:nth-child(2).active ~ .indicator
+   {
+    transform: translateX(calc(128px * 1));
+   }
+  
+   .navigation ul li:nth-child(3).active ~ .indicator
+   {
+    transform: translateX(calc(187px * 2));
+   }
+  
+   .navigation ul li:nth-child(4).active ~ .indicator
+   {
+    transform: translateX(calc(210px * 3));
+   }
+  
+   .navigation ul li:nth-child(5).active ~ .indicator
+   {
+    transform: translateX(calc(220px * 4));
+   }
+  
+   .navigation ul li:nth-child(6).active ~ .indicator
+   {
+    transform: translateX(calc(225px * 5));
+   }
+   .navigation ul li:nth-child(7).active ~ .indicator
+   {
+    transform: translateX(calc(230px * 6));
+   }
+  /*nav end here*/
+
+
+
+/*card css start*/
+  .container{
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 40px 0;
+    flex-wrap: wrap;
+  }
+
+  .container .box{
+    position: relative;
+    width: 500px;/*width of the card*/
+    height: 500px;/*height of the card*/
+    color: #fff;
+    background: #111;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 30px;
+    transition: 0.5s;
+  }
+
+  .container .box:hover{
+    transform: translateY(-20px);/*the distance you need the card to flow up*/
+  }
+
+  .container .box::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg,#ffbc00,#ff0058);
+  }
+
+  .container .box::after{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(45deg,#ffbc00,#ff0058);/*color of the first card*/
+    filter: blur(30px);
+  }
+
+  .container .box:nth-child(2)::before,
+  .container .box:nth-child(2)::after{
+    background: linear-gradient(315deg,#03a9f4,#ff0058);/*color of the second card*/
+    
+  }
+
+  .container .box:nth-child(3)::before,
+  .container .box:nth-child(3)::after{
+    background: linear-gradient(315deg,#4dff03,#00d0ff);/*color of the last card*/
+    
+  }
+
+  .container .box span{
+    position: absolute;
+    top: 6px;
+    left: 6px;
+    right: 6px;
+    bottom: 6px;
+    background: rgba(0,0,0,0.6);/*color of the background of the cards*/
+    z-index: 2;  
+  }
+
+  .container .box span::before{
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 50%;
+    height: 100%;
+    background: rgba(255,255,255,0.1);/*color of the second half of the card*/
+    pointer-events: none;
+  }
+
+  .container .box .content{/*content*/
+    position: relative;
+    z-index: 10;
+    padding: 20px 40px;
+  }
+
+  .container .box .content h2{/*h2*/
+    font-size: 2em;
+    color: #fff;
+    margin-bottom: 10px;
+  }
+
+  .container .box .content p{/*paragraph*/
+    font-size: 1.1em;
+    color: #fff;
+    margin-bottom: 10px;
+    line-height: 1.4em;
+
+  }
+
+
+ .container .box .content a{/*link*/
+    display: inline-block;
+    font-size: 1.1em;
+    color: #111;
+    background: #fff;
+    padding: 10px;
+    text-decoration: none;
+    font-weight: 700;
+}
+
+/*card css end*/
+
+
+
+
+/*percentage box start*/
+.margina{           /*to change the position of the percentage box*/
+  margin-left: 200px;
+  float: left;
+}
+
+.boxs{
+  
+    position: relative;
+    width: 300px;/*width of the percentage box*/
+    height: 400px;/*height of the percentage box*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background: #262227;/*background color of the percentage box*/
+    box-shadow: 0 30px 60px rgba(0,0,0,.2);
+}
+
+.boxs .percent {
+    position: relative;
+    width: 150px;
+    height: 150px;
+
+}
+
+.boxs .percent svg{
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.boxs .percent svg circle{
+    width: 150px;
+    height: 150px;
+    fill: none;
+    stroke-width: 10;/*width of the percentage circle*/
+    stroke: #000;
+    transform: translate(5px,5px);
+    /**/
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+}
+
+
+.boxs .percent svg circle:nth-child(1){
+    stroke-dashoffset: 0;
+    stroke: #f3f3f3;
+}
+.boxs .percent svg circle:nth-child(2){
+    stroke-dashoffset: calc(440 - (440 * 40) / 100);/*play with the line that display the percentage*/
+    stroke: #03a9f4; 
+}
+
+.boxs .percent .number{/*percentage number*/
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.boxs .percent .number h2{
+    font-size: 48px;
+}
+
+.boxs .percent .number span{
+    font-size: 24px;/*change the size of the % */
+}
+
+.boxs  .text{
+    padding: 10px 0 0;
+    color: white;/*color of the text*/
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+/*percentage box end*/
+
+/*par*/
+.containerr{
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 40px 0;
+  flex-wrap: wrap;
+}
+
+.containerr .boxx{
+  position: relative;
+  width: au;/*width of the card*/
+  height:auto;/*height of the card*/
+  color: #fff;
+  background: #111;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  margin: 20px 30px;
+  transition: 0.5s;
+}
+
+.containerr .boxx:hover{
+  transform: translateY(-20px);/*the distance you need the card to flow up*/
+}
+
+.containerr .boxx::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg,#ffbc00,#ff0058);
+}
+
+.containerr .boxx::after{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(45deg,#ffbc00,#ff0058);/*color of the first card*/
+  filter: blur(30px);
+}
+
+.containerr .boxx span{
+  position: absolute;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  background: rgba(0,0,0,0.6);/*color of the background of the cards*/
+  z-index: 2;  
+}
+
+.containerr .boxx span::before{
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%;
+  height: 100%;
+  background: rgba(255,255,255,0.1);/*color of the second half of the card*/
+  pointer-events: none;
+}
+
+.containerr .boxx .contentt{/*content*/
+  position: relative;
+  z-index: 10;
+  padding: 20px 40px;
+}
+
+.containerr .boxx .contentt h2{/*h2*/
+  font-size: 2em;
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.containerr .boxx .contentt p{/*paragraph*/
+  font-size: 1.1em;
+  color: #fff;
+  margin-bottom: 10px;
+  line-height: 1.4em;
+
+}
+
+
+.containerr .boxx .contentt a{/*link*/
+  display: inline-block;
+  font-size: 1.1em;
+  color: #111;
+  background: #fff;
+  padding: 10px;
+  text-decoration: none;
+  font-weight: 700;
+}
+
+/*parend*/ 
+
+/*percentage 2 start here*/
+
+.margina2{           /*to change the position of the percentage box*/
+  margin-right: 800px;
+  float: right;
+}
+
+.boxs2{
+  
+    position: relative;
+    width: 300px;/*width of the percentage box*/
+    height: 400px;/*height of the percentage box*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background:#262227;/*background color of the percentage box*/
+    box-shadow: 0 30px 60px rgba(0,0,0,.2);
+}
+
+.boxs2 .percent2 {
+    position: relative;
+    width: 150px;
+    height: 150px;
+
+}
+
+.boxs2 .percent2 svg{
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.boxs2 .percent2 svg circle{
+    width: 150px;
+    height: 150px;
+    fill: none;
+    stroke-width: 10;/*width of the percentage circle*/
+    stroke: #000;
+    transform: translate(5px,5px);
+    /**/
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+}
+
+
+.boxs2 .percent2 svg circle:nth-child(1){
+    stroke-dashoffset: 0;
+    stroke: #f3f3f3;
+}
+.boxs2 .percent2 svg circle:nth-child(2){
+    stroke-dashoffset: calc(440 - (440 * 43) / 100);/*play with the line that display the percentage*/
+    stroke: #03a9f4; 
+}
+
+.boxs2 .percent2 .number2{/*percentage number*/
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.boxs2 .percent2 .number2 h2{
+    font-size: 48px;
+}
+
+.boxs2 .percent2 .number2 span{
+    font-size: 24px;/*change the size of the % */
+}
+
+.boxs2  .text2{
+    padding: 10px 0 0;
+    color:white;/*color of the text*/
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+/*percentage 2 ends here*/
+
+
+/*percentage 3 start here*/
+
+.margina3{           /*to change the position of the percentage box*/
+  margin-right: 800px;
+  float: right;
+}
+
+.boxs3{
+  
+    position: relative;
+    width: 300px;/*width of the percentage box*/
+    height: 400px;/*height of the percentage box*/
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-direction: column;
+    background:#262227;/*background color of the percentage box*/
+    box-shadow: 0 30px 60px rgba(0,0,0,.2);
+}
+
+.boxs3 .percent3 {
+    position: relative;
+    width: 150px;
+    height: 150px;
+
+}
+
+.boxs3 .percent3 svg{
+    position: relative;
+    width: 150px;
+    height: 150px;
+}
+
+.boxs3 .percent3 svg circle{
+    width: 150px;
+    height: 150px;
+    fill: none;
+    stroke-width: 10;/*width of the percentage circle*/
+    stroke: #000;
+    transform: translate(5px,5px);
+    /**/
+    stroke-dasharray: 440;
+    stroke-dashoffset: 440;
+}
+
+
+.boxs3 .percent3 svg circle:nth-child(1){
+    stroke-dashoffset: 0;
+    stroke: #f3f3f3;
+}
+.boxs2 .percent2 svg circle:nth-child(2){
+    stroke-dashoffset: calc(440 - (440 * 43) / 100);/*play with the line that display the percentage*/
+    stroke: #03a9f4; 
+}
+
+.boxs3 .percent3 .number3{/*percentage number*/
+    position: relative;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+.boxs3 .percent3 .number3 h2{
+    font-size: 48px;
+}
+
+.boxs3 .percent3 .number3 span{
+    font-size: 24px;/*change the size of the % */
+}
+
+.boxs3  .text3{
+    padding: 10px 0 0;
+    color:white;/*color of the text*/
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+/*percentage 3 ends here*/
+

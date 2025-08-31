@@ -1,0 +1,450 @@
+
+:root {
+    --clr:#262227;
+ }
+  
+
+body {
+    background: var(--clr);
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+    font-family: sans-serif;
+ 
+    justify-content: center;
+    display: flex;
+    align-items: center;
+ 
+ }
+/*strarting of nav */
+.navigation {
+    position: relative;
+    display: inline-block;
+    justify-content:center;
+    align-items: center;
+    width: 1800px;
+    height:120px;
+    background: #ffffff44;
+    border-radius: 10px;
+    margin-bottom: 20px;
+    text-align: center;
+    margin-top: 100px;
+  
+    
+  }
+  .navigation ul {
+    display: flex;
+    width:100px;
+  }
+  .navigation ul li {
+    list-style:none;
+    position: relative;
+    width:300px;
+    height: 200px;
+    z-index: 1;
+    text-align: center;
+  }
+  
+  .navigation ul li a {
+    position: relative;
+    display:flex;
+    justify-content:center;
+    align-items: center;
+    flex-direction:column;
+    width: 238px;
+    text-align: center;
+    font-weight: 500;
+  
+  }
+  .navigation ul li a .icon {
+    position: relative; 
+    display: block;
+    line-height: 55px;
+    font-size: 4em;
+    text-align: center;
+    transition:0.5s;
+    color:var(--clr);
+    width:100px;
+    margin-top:10px;
+  }
+  .navigation ul li.active a .icon {
+    transform:translateY(-60px);
+  }
+  .navigation ul li a .text {
+    color:rgb(0, 225, 255);
+    position: absolute;
+    font-weight: 500;
+    font-size: 1.5em;
+    letter-spacing: 0.06em;
+    transition:0.5s;
+    opacity:0;
+    transform: translateY(20px);
+  
+  }
+  .navigation ul li.active a .text {
+    opacity:1;
+    transform: translateY(10px);
+  
+  }
+  .indicator {
+    position: absolute;
+    align-items: center;
+    text-align: center;
+    top:-48%;
+    width:98px;
+    margin-left: 140px;
+    height:89px;
+    background: rgb(0, 213, 255);
+    border-radius: 50%;
+    border:6px solid var(--clr);
+    transition:0.5s;
+  }
+  .indicator::before {
+   content:'';
+   position: absolute;
+   top:59%;
+   left:-18.6px;
+   width:20px;
+   height:50px;
+   background: transparent;
+   border-top-right-radius:30px;
+   box-shadow: 0px -15px 0 0 var(--clr);
+  
+  }
+  .indicator::after {
+    content:'';
+    position: absolute;
+    top:59%;
+    right:-19px;
+    width:20px;
+    height:50px;
+    background: transparent;
+    border-top-left-radius:25px;
+    box-shadow: 0px -15px 0 0 var(--clr);
+   
+   }
+  
+   .navigation ul li:nth-child(1).active ~ .indicator
+   {
+    transform: translateX(calc(-75px * 1));
+   }
+  
+   .navigation ul li:nth-child(2).active ~ .indicator
+   {
+    transform: translateX(calc(165px * 1));
+   }
+  
+   .navigation ul li:nth-child(3).active ~ .indicator
+   {
+    transform: translateX(calc(200px * 2));
+   }
+  
+   .navigation ul li:nth-child(4).active ~ .indicator
+   {
+    transform: translateX(calc(211px * 3));
+   }
+  
+   .navigation ul li:nth-child(5).active ~ .indicator
+   {
+    transform: translateX(calc(220px * 4));
+   }
+  
+   .navigation ul li:nth-child(6).active ~ .indicator
+   {
+    transform: translateX(calc(223px * 5));
+   }
+   .navigation ul li:nth-child(7).active ~ .indicator
+   {
+    transform: translateX(calc(227px * 6));
+   }
+
+
+
+/*ending of nav*/
+/*image slider starts here*/
+
+.slider {
+    width: 1800px;
+    height: 500px;
+    border-radius: 10px;
+    overflow: hidden;
+}
+
+.slides{
+    width: 1800px;
+    height: 600px;
+    display: flex;
+}
+
+.slides input{
+    display: none;
+}
+
+.slide{
+    width: 100%;
+    transition: 0.5s;
+}
+
+.slide img{
+    width: 1000px;
+    height: 500px;
+}
+
+.navigation-manual{
+    position: absolute;/*tupe*/
+    width: 800px;
+    margin-top: -40px;
+    display: flex;
+    justify-content: center;
+    margin-left: 25%;
+    margin-bottom: 0%;
+    display: none;/**/
+    
+    
+
+}
+
+.manual-btn{
+    border: 2px solid #1a0afa;
+    padding: 5px;
+    border-radius: 10px;
+    cursor: pointer;
+    transition: 0.5s;/*0.5*/
+    
+}
+
+.manual-btn:not(:last-child){
+    margin-right: 40px;
+}
+
+.manual-btn:hover{
+    background: #4057dc;
+}
+
+#radio1:checked ~ .first{
+    margin-left: 0%;/*hi it was 0*/
+}
+
+#radio2:checked ~ .first{
+    margin-left: -33%;
+}
+
+#radio3:checked ~ .first{
+    margin-left: -90%;
+}
+
+#radio4:checked ~ .first{
+    margin-left: -120%;/*it was -120*/
+}
+
+.navigation-auto{
+    position: absolute;
+    display: flex;
+    width: 800px;
+    justify-content: center;
+    margin-left: 25%;
+    margin-top: 25%;/*light*//*test2geeksforgeeks*/
+    
+}
+
+.navigation-auto div{
+    border: 2px solid #f4f3f7;
+    padding: 5px;
+    border-radius: 10px;
+    transition: 0.5s;
+}
+
+.navigation-auto div:not(:last-child){
+    margin-right: 40px;
+}
+
+#radio1:checked ~ .navigation-auto .auto-btn1{
+    background: #ebe8e8;
+}
+
+#radio2:checked ~ .navigation-auto .auto-btn2{
+    background: #faf7f7;
+}
+
+#radio3:checked ~ .navigation-auto .auto-btn3{
+    background: #f3f4f7;
+}
+
+#radio4:checked ~ .navigation-auto .auto-btn4{
+    background: #f5f4f7;
+}
+
+/*image slice ends here*/
+
+/*smoke starts here*//*safezone*/
+
+section{
+    height: 75vh;
+    background: #0a0a0a;/*changed from black*/
+    /*HEYHEYHEY i wil add somethin be awere*/
+    
+}
+
+h1{
+    margin: 0;
+    padding: 0;
+    position: absolute;
+    top: 120%;
+    transform: translateY(-50%);
+    width: 100%;
+    text-align: center;
+    color: #d6cdcd;/*changed from wight*/
+    font-size: 5em;
+    font-family: sans-serif;
+    letter-spacing: 0.2em;
+}
+
+video{
+    object-fit: cover;
+    padding-left: 300px;
+}
+
+h1 span{
+    opacity: 0;
+    display: inline-block;
+    animation: animate 1s linear forwards;
+}
+
+@keyframes animate{
+    0%{
+        opacity: 0;
+        transform: rotateY(90deg);
+        filter: blur(10px);
+    }
+    100%{
+        opacity: 1;
+        transform: rotateY(0deg);
+        filter: blur(0);
+    }
+}
+
+h1 span:nth-child(1){
+    animation-delay: 1s;
+}
+
+h1 span:nth-child(2){
+    animation-delay: 2s;
+}
+
+h1 span:nth-child(3){
+    animation-delay: 2.5s;
+}
+
+h1 span:nth-child(4){
+    animation-delay: 3s;
+}
+
+h1 span:nth-child(5){
+    animation-delay: 3.5s;
+}
+
+h1 span:nth-child(6){
+    animation-delay: 3.75s;
+}
+
+h1 span:nth-child(7){
+    animation-delay: 4s;
+}
+
+h1 span:nth-child(8){
+    animation-delay: 4.5s;
+}
+
+
+/*smoke ends here*/
+
+/*safezone2*/
+
+/*image hover stars here*/
+
+.container{
+    width: 1800px;/* by this i can play with distance between them*/
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    background-image: url(dollar30.jpg); /*nothing*/
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.box{
+    position: relative;
+    width: 300px;
+    height: 400px;
+    background: #000;
+    box-shadow: 0 30px 30px rgba(0,0,0,.5);
+}
+
+.box .imgBx{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+
+.box .imgBx img{
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: 0.5s;
+}
+
+.box:hover .imgBx img{
+    opacity: 0;
+}
+
+.box .content{
+    position: absolute;
+    bottom: 20px;
+    left: 10%;
+    width: 80%;
+    height: 60px;
+    background: #fff;
+    transition: 0.5s;
+    overflow: hidden;
+
+    padding: 15px;
+    box-sizing: border-box;
+}
+
+.box:hover .content{
+     width: 100%;
+    height: 100%;
+    bottom: 0;
+    left: 0;   
+}
+
+.box .content h3{
+    margin: 0;
+    padding: 0;
+    font-size: 20px;
+}
+
+.box .content p{
+    margin: 10px 0 0;
+    padding: 0;
+    opacity: 0;
+    line-height: 1.2em;
+    transition: 0.5s;
+    text-align: justify;
+}
+
+.box:hover .content p{
+    opacity: 1;
+    transition-delay: 0.5s;
+}
+
+/*image hover ends here*/
+
+/*safe zone 3kdk*/

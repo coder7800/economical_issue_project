@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Contact Form</title>
+    <link rel="stylesheet" href="page.css" />
+    <script
+      src="https://kit.fontawesome.com/64d58efce2.js"
+      crossorigin="anonymous"
+    ></script>
+  </head>
+  <body>
+    <!--starting with nav-->
+    
+    <div>
+      <nav>
+        <div class="navigation">
+        <ul>
+        <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page1.html'}, 1000);"><span class="icon"><ion-icon name="home-outline"></ion-icon></span><span class="text">introduction</span></a></li>
+        <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page2.html'}, 1000);"><span class="icon"><ion-icon name="cash-outline"></ion-icon></span><span class="text">impermanence</span></a></li>
+        <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page3.html'}, 1000);"><span class="icon"><ion-icon name="people-outline"></ion-icon></span><span class="text">transformation</span></a></li>
+        <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'seven.html'}, 1000);"><span class="icon"><ion-icon name="receipt-outline"></ion-icon></span><span class="text">reasons</span></a></li>
+        <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page5.html'}, 1000);"><span class="icon"><ion-icon name="skull-outline"></ion-icon></span><span class="text">result</span></a></li>
+        <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page6.html'}, 1000);"><span class="icon"><ion-icon name="bar-chart-outline"></ion-icon></span><span class="text">chart</span></a></li>
+        <li class="list active"><a href="javascript: setTimeout(()=> {window.location = 'page7.html'}, 1000);"><span class="icon"><ion-icon name="call-outline"></ion-icon></span><span class="text">contact us</span></a></li>
+        <div class="indicator"></div>
+        </ul>
+        </div>
+      
+
+          
+        <script>
+          const list = document.querySelectorAll('.list');
+          function activeLink(){
+          list.forEach((item) => 
+          item.classList.remove('active'));
+          this.classList.add('active');
+          }
+          list.forEach((item) => 
+          item.addEventListener('click',activeLink));
+        </script>
+      
+        
+        <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+        <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+        </nav>
+    </div>
+
+
+
+   <!--ending of nav-->
+    <div class="container">
+      <span class="big-circle"></span>
+      <img src="img/shape.png" class="square" alt="" />
+      <div class="form">
+        <div class="contact-info">
+          <h3 class="title">Let's get in touch</h3>
+          <p class="text">
+            Thank you for taking the time to visit our website. If you have any questions, comments or feedback, please do not hesitate to get in touch with us.
+          </p>
+
+          <div class="info">
+            <div class="information">
+              <img src="img/location.png" class="icon" alt="" />
+              <p>Street 51, Beirut Lebanon</p>
+            </div>
+            <div class="information">
+              <img src="img/email.png" class="icon" alt="" />
+              <p>project1@gmail.com</p>
+            </div>
+            <div class="information">
+              <img src="img/phone.png" class="icon" alt="" />
+              <p>123-456-789</p>
+            </div>
+          </div>
+
+          <div class="social-media">
+            <p>Connect with us :</p>
+            <div class="social-icons">
+              <a href="#">
+                <i class="fab fa-facebook-f"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-twitter"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-instagram"></i>
+              </a>
+              <a href="#">
+                <i class="fab fa-linkedin-in"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <div class="contact-form">
+          <span class="circle one"></span>
+          <span class="circle two"></span>
+
+          <form action="#" autocomplete="off">
+            <h3 class="title">Contact us</h3>
+            <div class="input-container">
+              <input type="text" name="" class="input" id="name"/>
+              <label for="">Username</label>
+              <span>Username</span>
+            </div>
+            <div class="input-container">
+              <input type="email" name="" class="input" id="email"/>
+              <label for="">Email</label>
+              <span>Email</span>
+            </div>
+            <div class="input-container">
+              <input type="tel" name="" class="input" id="phone"/>
+              <label for="">Phone</label>
+              <span>Phone</span>
+            </div>
+            <div class="input-container">
+              <input name="" class="input" id="subject"/>
+              <label for="">Subject</label>
+              <span>Subject</span>
+            </div>
+            <div class="input-container textarea">
+              <textarea name="" class="input" id="message"></textarea>
+              <label for="">Message</label>
+              <span>Message</span>
+            </div>
+            <button type="button" onclick="sendMail()" class="btn">Send</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    
+    <script 
+    src="https://smtpjs.com/v3/smtp.js"
+    ></script>
+    <script>
+      const inputs = document.querySelectorAll(".input");
+
+function focusFunc() {
+  let parent = this.parentNode;
+  parent.classList.add("focus");
+}
+
+function blurFunc() {
+  let parent = this.parentNode;
+  if (this.value == "") {
+    parent.classList.remove("focus");
+  }
+}
+
+inputs.forEach((input) => {
+  input.addEventListener("focus", focusFunc);
+  input.addEventListener("blur", blurFunc);
+});
+
+
+function sendMail(){
+ let name = document.getElementById("name").value;
+ let email = document.getElementById("email").value;
+ let phone = document.getElementById("phone").value;
+ let subject = document.getElementById("subject").value;
+ let message = document.getElementById("message").value;
+
+ let body = "Name:" + name + "<br> Email:" + email + "<br> Contact Number:" + phone + "<br> Message:" + message;
+ Email.send({
+ SecureToken : "dc4c9055-95c0-4e77-86ba-49425608c707",
+ To : 'fatimashami2002@gmail.com',
+ From : "shamyfatima3@gmail.com",
+ Subject:subject,
+ Body : body
+}).then(
+     message => alert(message)
+ );
+}
+
+    </script>
+
+  </body>
+</html>

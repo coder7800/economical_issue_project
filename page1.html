@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html>
+  <header>
+    <title>ECONOMICAL ISSUE IN LEBANON</title>
+    <link rel="stylesheet" href="style.css">
+
+  </header>
+
+
+  <body>
+
+    <div>
+        <img src="logo.svg" alt="logo">
+        <nav>
+          <div class="navigation">
+          <ul>
+          <li class="list active"><a href="javascript: setTimeout(()=> {window.location = 'page1.html'}, 1000);"><span class="icon"><ion-icon name="home-outline"></ion-icon></span><span class="text">introduction</span></a></li>
+          <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page2.html'}, 1000);"><span class="icon"><ion-icon name="cash-outline"></ion-icon></span><span class="text">impermanence</span></a></li>
+          <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page3.html'}, 1000);"><span class="icon"><ion-icon name="people-outline"></ion-icon></span><span class="text">transformation</span></a></li>
+          <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'seven.html'}, 1000);"><span class="icon"><ion-icon name="receipt-outline"></ion-icon></span><span class="text">reasons</span></a></li>
+          <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page5.html'}, 1000);"><span class="icon"><ion-icon name="skull-outline"></ion-icon></span><span class="text">result</span></a></li>
+          <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page6.html'}, 1000);"><span class="icon"><ion-icon name="bar-chart-outline"></ion-icon></span><span class="text">chart</span></a></li>
+          <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page7.html'}, 1000);"><span class="icon"><ion-icon name="call-outline"></ion-icon></span><span class="text">contact us</span></a></li>
+          <div class="indicator"></div>
+          </ul>
+          </div>
+        
+
+            
+          <script>
+            const list = document.querySelectorAll('.list');
+            function activeLink(){
+            list.forEach((item) => 
+            item.classList.remove('active'));
+            this.classList.add('active');
+            }
+            list.forEach((item) => 
+            item.addEventListener('click',activeLink));
+          </script>
+        
+          
+          <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+          <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+          </nav>
+      </div>
+
+      
+          <h1>ECONOMICAL ISSUE</h1>
+          <img src="1TN930-highres.jpg">
+
+
+
+
+      <!--starting todo list-->
+
+    <h1 id="ttitle">our TO-DO list</h1>
+    <input id="todo-title" type="text" />
+    <input id="date-picker" type="date" />
+  
+    <button id="clicking" onclick="addTodo()">add Todo</button>
+    <div id="todo-list">
+         <!--to wipe everything inside this div and leave everything else untouched--> 
+    </div>
+    <script>
+      //model
+      let todos = [{
+        title:'pages 1 & 2 are responsible by ZAINAB ATRIS that gives us an introduction to the economical issue in lebanon',
+        dueDate:'7-4-2023',
+        id:'id1'
+      },{
+        title:'page 3 is responsible by HASAN ALSAYYED that shows us the transformation from lira to dollar and vice versa',
+        dueDate:'7-4-2023',
+        id:'id2'
+      },{
+        title:'page 4 is responsible by HUSSIEN ATRIS that explains to us the direct and indirect causes of the sharply increasing of dollar',
+        dueDate:'7-4-2023',
+        id:'id3'
+      },{
+        
+        title:'page 5 is responsible by SAJED EZZLDEEN that introduces to us the trajical consequences of the causes',
+        dueDate:'7-4-2023',
+        id:'id4'
+      
+      },{
+        
+        title:'page 6 is responsible by HUSSIEN HAMDAN that visualizes the sharp increase of dollar ',
+        dueDate:'7-4-2023',
+        id:'id5'
+      
+      },{
+        
+        title:'page 7 is responsible by FATIMA SHAMY that shows us the contact page to share and communicate',
+        dueDate:'7-4-2023',
+        id:'id6'
+      
+      }];//defining array,we add a unique id for each one of them to know when pressing delete: it deletes the one beside it
+     
+      render();//function it goes through each todo  that renders on webpage and when we click on button this code had already finished and it's not going to run any more ,so pay attentiom to make a render another time after the pushing 
+      
+      //creates a todo
+      function createTodo(title,dueDate){
+        const id = ''+ new Date().getTime();//gets current time in milliseconds 
+
+        todos.push({
+          title: title,
+          dueDate:dueDate,
+          id: id
+        });//to make it as a method use a dot ,title is what we got from text box,we remove title and display it as an object to put the date wiyh it
+        //we create todo as an object and its going to push objects onto array(so its manage data and this is a model)
+        saveToDos();
+      }
+
+
+
+      //deletes a todo
+      function removeToDo(idToDelete){
+          //we want to update our original array since filter method doesn't actually modify our original array
+          //it actually creates acopy of original array with thethe todo removed 
+          //so reassign todos variable with the result of filter
+          todos = todos.filter(function(todo ){
+          //filter method is very similar to for each,it's going through array and loop on it
+          //if the id of this todo matches idToDelete,return false
+          //for everything else ,return true
+          if(todo.id === idToDelete){
+            return false;
+          }else{
+            return true;
+          }
+          });
+          saveToDos();
+      }
+     
+      //saving a todo
+      function saveToDos(){
+        localStorage.setItem('todos',JSON.stringify(todos));//this localstrorage is to save data 
+        //JSON.stringify command in javascript used to convert an array to string
+
+
+      }
+
+
+
+
+      //controller function 
+      //when we click on the button we make an action and interactions
+
+      function addTodo(){
+        const textbox = document.getElementById('todo-title');//tells the computer to get the html element by it's id 
+        const title = textbox.value;//to get whatever you typed in text box
+
+        const datePicker = document.getElementById('date-picker');
+        const dueDate = datePicker.value;
+
+        createTodo(title,dueDate);
+
+        render();//that's the render after pushing
+      }
+      
+      function deleteTodo(event){
+         const deleteButton=event.target;
+         const idToDelete=deleteButton.id;
+        
+         removeToDo(idToDelete);
+         //to update our web page then call render function
+         render();
+        }
+        
+      //view
+      // takes data that is in the model and renders the view(this part is view)
+      function render(){
+          //reset our list to be empty
+          document.getElementById('todo-list').innerHTML='';
+          
+
+          todos.forEach(function (todo) {
+             //we run it again ,todos.foreach that's a loop,todos is the array
+          const element = document.createElement('div'); 
+          element.innerText = todo.title + '' + todo.dueDate;
+
+          const deleteButton=document.createElement('button');
+          deleteButton.innerText='Delete';
+          //adding style in javascript
+          deleteButton.style='margin-left:12px;';
+          //for delete button
+          deleteButton.onclick = deleteTodo;
+          deleteButton.id=todo.id;
+
+
+          element.appendChild(deleteButton);//add delete button to each element
+
+          const todoList = document.getElementById('todo-list');
+          todoList.appendChild(element);
+          element.style='margin:10px;';
+          });
+        }
+    </script>
+  </body>
+</html>
+
+
+
+
+  </body>
+</html>

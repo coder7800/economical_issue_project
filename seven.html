@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html>
+    <header>
+        <title>Seven Group Dollar Project</title>
+        <link rel="stylesheet" href="sevenstyle.css">
+        <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+    </header>
+    <body>
+        <div class="navbar">
+            <nav>
+              <div class="navigation">
+              <ul>
+              <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page1.html'}, 1000);"><span class="icon"><ion-icon name="home-outline"></ion-icon></span><span class="text">introduction</span></a></li>
+              <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page2.html'}, 1000);"><span class="icon"><ion-icon name="cash-outline"></ion-icon></span><span class="text">impermanence</span></a></li>
+              <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page3.html'}, 1000);"><span class="icon"><ion-icon name="people-outline"></ion-icon></span><span class="text">transformation</span></a></li>
+              <li class="list active"><a href="javascript: setTimeout(()=> {window.location = 'seven.html'}, 1000);"><span class="icon"><ion-icon name="receipt-outline"></ion-icon></span><span class="text">reasons</span></a></li>
+              <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page5.html'}, 1000);"><span class="icon"><ion-icon name="skull-outline"></ion-icon></span><span class="text">result</span></a></li>
+              <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page6.html'}, 1000);"><span class="icon"><ion-icon name="bar-chart-outline"></ion-icon></span><span class="text">hamdan</span></a></li>
+              <li class="list"><a href="javascript: setTimeout(()=> {window.location = 'page7.html'}, 1000);"><span class="icon"><ion-icon name="call-outline"></ion-icon></span><span class="text">contact us</span></a></li>
+              <div class="indicator"></div>
+            </ul>
+            </div>
+              
+                
+            <script>
+                const list = document.querySelectorAll('.list');
+                function activeLink(){
+                list.forEach((item) => 
+                item.classList.remove('active'));
+                this.classList.add('active');
+                }
+                list.forEach((item) => 
+                item.addEventListener('click',activeLink));
+            </script>
+   
+            <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+            <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+            </nav> 
+        <!--image slider start-->
+
+        <div class="slider">
+            <div class="slides">
+                <input type="radio" name="radio-btn" id="radio1">
+                <input type="radio" name="radio-btn" id="radio2">
+                <input type="radio" name="radio-btn" id="radio3">
+                <input type="radio" name="radio-btn" id="radio4">
+
+                <div class="slide first">
+                  <img src="lebanon.png" alt="">
+                </div>
+
+                <div class="slide">
+                    <img src="wewe.jpg" alt="">
+                </div>
+
+                <div class="slide">
+                <img src="lira.jpg" alt="">
+                </div>
+
+                <div class="slide">
+                 <img src="flag.jpg" alt="">
+                </div>
+
+                <div class="navigation-auto">
+                    <div class="auto-btn1"></div>
+                    <div class="auto-btn2"></div>
+                    <div class="auto-btn3"></div>
+                    <div class="auto-btn4"></div>
+
+                </div>
+
+            </div>
+
+          <div class="navigation-manual">
+          <label for="radio1" class="manual-btn"></label>
+          <label for="radio2" class="manual-btn"></label>
+          <label for="radio3" class="manual-btn"></label>
+          <label for="radio4" class="manual-btn"></label>
+          </div>
+
+        </div>
+
+        <script type="text/javascript">
+
+            var counter = 1;
+            setInterval(function(){
+                document.getElementById('radio' + counter).checked = true;
+                counter++
+                if(counter > 4){
+                    counter = 1;
+                }
+            },5000);
+
+        </script>
+
+        <!--image slider end-->
+
+        <!--new smoke-->
+        <div>
+            <section>
+               <video src="smoke.mp4" autoplay muted></video>
+               <h1>
+                   <span>T</span>
+                   <span>R</span>
+                   <span>O</span>
+                   <span>U</span>
+                   <span>B</span>
+                   <span>L</span>
+                   <span>E</span>
+                   <span>S</span>
+               </h1>
+            </section>
+        </div>
+        <!--end of smoke-->
+
+        <!--image transperant start-->
+
+        <div class="container">
+            <div class="box">
+                <div class="imgBx">
+                    <img src="wewe.jpg" >
+                </div>
+                <div class="content">
+                    <h3>definition of the dollar</h3>
+                    <p>The US dollar (sign: $, symbol: USD) is the official currency of the United States and its dependencies.  Issued under the Mint Act of 1792, the US dollar was equal to the silver Spanish dollar, divided into 100 cents, and the Act authorized minting of coins in dollars and cents.
+                    </p>
+                </div>
+            </div><!--box 2-->
+            <div class="box">
+                <div class="imgBx">
+                    <img src="dollar30.jpg" >
+                </div>
+                <div class="content">
+                    <h3>Economic crisis</h3>
+                    <p>An economic crisis can be defined as a state of difficulty experienced by a country, society, or countries, as a result of an unusual situation of unexpected developments in the operation of the financial system and its components, which affects the economic situation negatively, and the economic crisis is a turning point that leads to the transformation of the economic situation  good and stable to a disordered state
+                       <a href="dollarcrisis.html">clickme to start</a>
+                    </p>
+                </div>
+            </div><!--box 3-->
+            <div class="box">
+                <div class="imgBx">
+                    <img src="lebanon.png" >
+                </div>
+                <div class="content">
+                    <h3>Crisis effects</h3>
+                    <p>In Lebanon, they are unable to secure their social and economic rights in the midst of a deepening economic crisis, where families with limited income bear the greatest burden. Medicine, medicine and education are among the basics, as there are those who give up some basics to complement the other.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!--image transperant end-->
+
+    </div>
+    
+    </body>
+</html>
